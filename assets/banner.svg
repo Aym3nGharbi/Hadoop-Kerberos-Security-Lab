@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Hadoop and Kerberos Security Lab</title>
+  <desc id="desc">A dark blue banner with a cyan shield enclosing a three-node storage topology.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#0b1324"/>
+      <stop offset="1" stop-color="#102a40"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 H 0 V 24" fill="none" stroke="#35546e" stroke-width="1" opacity=".45"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="318" rx="24" fill="url(#surface)" stroke="#3f6682" stroke-width="2"/>
+  <rect x="795" y="27" width="376" height="266" rx="16" fill="url(#grid)"/>
+  <path d="M 64 70 H 138" stroke="#65e3f4" stroke-width="5" stroke-linecap="round"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="63" y="128" fill="#f4f8ff" font-size="53" font-weight="700">Hadoop &amp; Kerberos</text>
+    <text x="63" y="190" fill="#f4f8ff" font-size="53" font-weight="700">Security Lab</text>
+    <text x="66" y="245" fill="#bbd2e5" font-size="24" font-weight="500">Big Data Security Assessment</text>
+    <text x="66" y="276" fill="#bbd2e5" font-size="24" font-weight="500">Infrastructure Hardening &amp; Defensive Validation</text>
+  </g>
+  <path d="M 981 48 L 1083 83 V 155 C 1083 206 1045 248 981 281 C 917 248 879 206 879 155 V 83 Z" fill="#101e33" stroke="#6ce4f2" stroke-width="3"/>
+  <path d="M 981 112 V 161 M 927 211 V 166 H 1035 V 211" fill="none" stroke="#7c99b5" stroke-width="3"/>
+  <g fill="#142b42" stroke="#6ce4f2" stroke-width="2.5">
+    <rect x="954" y="105" width="54" height="43" rx="8"/>
+    <rect x="900" y="195" width="54" height="38" rx="7"/>
+    <rect x="1008" y="195" width="54" height="38" rx="7"/>
+  </g>
+  <path d="M 969 119 H 993 M 969 132 H 993 M 914 209 H 940 M 914 220 H 940 M 1022 209 H 1048 M 1022 220 H 1048" stroke="#7be8bc" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="981" cy="166" r="5" fill="#7be8bc"/>
+</svg>

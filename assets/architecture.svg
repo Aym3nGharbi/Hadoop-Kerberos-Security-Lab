@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc">
+  <title id="title">Hadoop single-container architecture</title>
+  <desc id="desc">A lab client reaches the NameNode and DataNode over published HTTPS listeners. A Linux Podman host contains both services, an internal KDC and KMS, and separate persistent volumes for HDFS state and generated secrets.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#8be9f8"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="510" rx="22" fill="#0c1728" stroke="#466480" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="270" y="27" width="820" height="452" rx="18" fill="#101f32" stroke="#55738f" stroke-width="2"/>
+    <text x="294" y="62" fill="#98e8f0" font-size="22" font-weight="700">Linux VM Â· Podman host</text>
+    <rect x="302" y="85" width="755" height="281" rx="14" fill="#14273d" stroke="#466480" stroke-width="2"/>
+    <text x="323" y="114" fill="#b8cde1" font-size="19" font-weight="600">Hadoop 3.0.0 container</text>
+
+    <rect x="24" y="171" width="170" height="97" rx="12" fill="#152c43" stroke="#68def1" stroke-width="2"/>
+    <text x="45" y="207" fill="#f3f8ff" font-size="22" font-weight="700">Lab client</text>
+    <text x="45" y="236" fill="#bbd4e6" font-size="18">TLS + SPNEGO</text>
+
+    <g fill="#19334c" stroke="#68def1" stroke-width="2">
+      <rect x="380" y="134" width="224" height="78" rx="10"/>
+      <rect x="380" y="245" width="224" height="78" rx="10"/>
+    </g>
+    <g fill="#182f43" stroke="#74d3b3" stroke-width="2">
+      <rect x="797" y="134" width="228" height="78" rx="10"/>
+      <rect x="797" y="245" width="228" height="78" rx="10"/>
+    </g>
+    <g fill="#162d42" stroke="#7893b0" stroke-width="2">
+      <rect x="380" y="393" width="224" height="65" rx="10"/>
+      <rect x="797" y="393" width="228" height="65" rx="10"/>
+    </g>
+
+    <g fill="none" stroke="#8be9f8" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M 194 205 H 224 V 173 H 379"/>
+      <path d="M 194 231 H 224 V 284 H 379"/>
+      <path d="M 493 212 V 244"/>
+      <path d="M 604 158 H 796"/>
+      <path d="M 604 190 H 713 V 284 H 796"/>
+    </g>
+    <g fill="none" stroke="#91aac4" stroke-width="2" stroke-dasharray="6 5">
+      <path d="M 490 323 V 392"/>
+      <path d="M 908 323 V 392"/>
+    </g>
+
+    <g fill="#f3f8ff" font-size="23" font-weight="700">
+      <text x="401" y="165">NameNode</text>
+      <text x="401" y="276">DataNode</text>
+      <text x="817" y="165">Kerberos KDC</text>
+      <text x="817" y="276">Hadoop KMS</text>
+    </g>
+    <g fill="#bdd4e8" font-size="17">
+      <text x="401" y="190">WebHDFS metadata</text>
+      <text x="401" y="301">HDFS blocks / WebHDFS</text>
+      <text x="817" y="190">User and service tickets</text>
+      <text x="817" y="301">Encryption zone keys</text>
+      <text x="247" y="161">HTTPS</text>
+      <text x="247" y="272">HTTPS</text>
+      <text x="510" y="235">HDFS</text>
+      <text x="645" y="147">Authentication</text>
+      <text x="624" y="309">HDFS key provider</text>
+      <text x="400" y="442">Namespace and blocks</text>
+      <text x="817" y="442">Kerberos, TLS and KMS</text>
+    </g>
+    <g fill="#f3f8ff" font-size="18" font-weight="700">
+      <text x="400" y="419">HDFS state volume</text>
+      <text x="817" y="419">Private state volume</text>
+    </g>
+  </g>
+</svg>
