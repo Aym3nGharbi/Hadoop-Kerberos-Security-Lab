@@ -97,7 +97,3 @@ Give each command time to finish. Startup already runs verification, so the stan
 ## Limitations
 
 Hadoop 3.0.0 is a legacy release for isolated testing. The final deployment uses one DataNode. The automated WebHDFS check covers one NameNode metadata operation and one authenticated identity inside the container. The observed results do not cover a multi-role authorization matrix, host-side DataNode redirects or production readiness.
-
-## Contributors
-
-Aymen Gharbi, Safa Marzouk, Sawssen Ben Ammar and Maryem Ayedi are credited on the original project presentation.
