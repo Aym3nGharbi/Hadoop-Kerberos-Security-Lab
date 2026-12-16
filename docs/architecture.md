@@ -2,7 +2,7 @@
 
 ![Single-container Hadoop lab topology](../assets/architecture.svg)
 
-The final offline package contains an amd64 Linux image with Hadoop 3.0.0 and Java 8. Podman runs one container with the NameNode, one DataNode, the MIT Kerberos KDC and Hadoop KMS. Archived XML and startup scripts establish the topology. The Docker-format archive is the delivery format. Podman is the runtime used by the final installer.
+The final offline package contains an amd64 Linux image with Hadoop 3.0.0 and Eclipse Adoptium OpenJDK 8. Podman runs one container with the NameNode, one DataNode, the MIT Kerberos KDC and Hadoop KMS. Archived XML and startup scripts establish the topology. The Docker-format archive is the delivery format. Podman is the runtime used by the final installer.
 
 | Component | Observed behavior |
 | --- | --- |

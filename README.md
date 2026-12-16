@@ -28,7 +28,7 @@ The project traces configuration weaknesses to specific controls, then checks th
 | WebHDFS and HTTPS | REST interface over TLS, with certificate verification in the defensive check |
 | MIT Kerberos and SPNEGO | User and service authentication, including HTTP negotiation |
 | Hadoop KMS and HDFS encryption zones | Key access policy and AES-256 encryption for the synthetic fixture |
-| Linux, Java 8 and Podman | Linux container image with a Java 8 runtime and a Podman-based host lifecycle |
+| Linux, OpenJDK 8 and Podman | Linux container image with an Eclipse Adoptium Java 8 runtime and a Podman-based host lifecycle |
 | Bash and SHA-256 | Deployment automation, artifact integrity and readback checks |
 
 ## Security assessment
