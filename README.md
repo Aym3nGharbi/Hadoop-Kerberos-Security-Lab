@@ -60,11 +60,13 @@ The post-hardening requests lacked valid Kerberos authentication. These observat
 
 The repository contains the architecture, original deployment scripts and security validation logic. The [lab directory](lab/) contains the seven original companion files. Installation also requires the Hadoop container image.
 
-GitHub Releases is the distribution channel for the complete bundle once the image clears redistribution review. The release ZIP contains the image and all seven companion files in one `Hadoop-Security-Lab/` directory. Podman runs the lab locally inside your isolated Linux VM. **The public ZIP is pending redistribution review.**
+[![Download lab ZIP](https://img.shields.io/badge/Download-Lab%20ZIP-14532d?logo=github)](https://github.com/Aym3nGharbi/Hadoop-Kerberos-Security-Lab/releases/download/v1.0.0/Hadoop-Security-Lab-v1.0.0.zip)
+
+GitHub Releases hosts the [complete lab ZIP](https://github.com/Aym3nGharbi/Hadoop-Kerberos-Security-Lab/releases/download/v1.0.0/Hadoop-Security-Lab-v1.0.0.zip) (1,227,496,294 bytes, about 1.14 GiB). The ZIP contains all eight original files together in one `Hadoop-Security-Lab/` directory, including the Hadoop image. Podman runs the lab locally inside your isolated Linux VM.
 
 Use an isolated amd64 Linux VM with Podman, Bash, gzip, GNU coreutils (including `sha256sum`), iproute2 and enough disk space for the extracted package, image layers and volumes.
 
-Once the release is available, download `Hadoop-Security-Lab-v1.0.0.zip`, extract it and open the complete `Hadoop-Security-Lab/` folder in your VM. From that folder:
+Download the lab ZIP, extract it and open the complete `Hadoop-Security-Lab/` folder in your VM. From that folder:
 
 ```bash
 bash verifier-archives.sh
@@ -75,6 +77,10 @@ bash stop.sh
 ```
 
 Give each command time to finish. Startup already runs verification, so the standalone `verify.sh` step is optional when you want to repeat the checks. Keep the HTTPS listeners on loopback. HDFS data and installation secrets persist in separate local volumes between starts. The original French instructions are in [README.txt](lab/README.txt).
+
+## Third-Party Licenses & Corresponding Sources
+
+The [release assets](https://github.com/Aym3nGharbi/Hadoop-Kerberos-Security-Lab/releases/tag/v1.0.0) provide the [third-party notices](https://github.com/Aym3nGharbi/Hadoop-Kerberos-Security-Lab/releases/download/v1.0.0/THIRD-PARTY-NOTICES.txt), component inventory, and corresponding sources for Debian, Temurin and Hadoop dependencies as separate downloads. Use the lab ZIP for installation. The [release SHA-256 manifest](https://github.com/Aym3nGharbi/Hadoop-Kerberos-Security-Lab/releases/download/v1.0.0/SHA256SUMS-v1.0.0.txt) covers the ZIP and supporting files.
 
 ## Technology stack
 
