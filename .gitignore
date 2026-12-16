@@ -50,3 +50,4 @@ logs/
 *.img
 *.iso
 SHA256SUMS
+!/lab/SHA256SUMS

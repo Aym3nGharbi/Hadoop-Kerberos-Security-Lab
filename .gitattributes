@@ -1,0 +1,4 @@
+# Preserve the original release bytes for SHA-256 verification.
+/lab/*.sh -text -filter -ident
+/lab/README.txt -text -filter -ident
+/lab/SHA256SUMS -text -filter -ident
