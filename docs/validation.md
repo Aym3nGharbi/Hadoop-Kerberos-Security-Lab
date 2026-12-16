@@ -1,35 +1,17 @@
-# Validation
+# Validation evidence
 
-## Academic lab evidence
+## Original WebHDFS assessment
 
-The presentation records HTTP 401 for unauthenticated WebHDFS requests and HTTP 200 for an authenticated read operation. The original offline verifier checks the NameNode through a TLS trust file and expects the same 401/200 pair for one file metadata request. It also checks encryption metadata and compares the authenticated HDFS readback to a recorded SHA-256 digest. These are separate sources of evidence. The script's assertions describe its intended pass conditions.
+The Windows-to-Kali assessment showed that HDFS permissions distinguished between the names presented by clients. In simple authentication mode, that name could be accepted without proving the client's identity. A request under the visitor identity was refused on the protected directory. The session then recorded a successful read and a successful replacement of the synthetic file under an unverified owner identity. A separate read on the server confirmed that the replacement persisted.
 
-| Control | What the evidence covers |
-| --- | --- |
-| Kerberos on WebHDFS | The presentation reports an authentication challenge and a successful authenticated read. The offline verifier specifies a single metadata request and one user. |
-| Encryption zone | Archived startup logic creates a 256-bit key and an encryption zone. The original verifier checks the key name and AES/CTR metadata on its fixture. |
-| Integrity on readback | The original verifier hashes the decrypted fixture and checks a fixed digest. A digest match would verify the returned content against the expected fixture. |
-| Authorization and audit | Archived configuration establishes permission, KMS ACL and audit settings. A separate role-based validation suite and audit-log review were outside the recorded check. |
+The hardened endpoint returned a Kerberos negotiation challenge and rejected both the read and the attempted modification when the requests lacked valid Kerberos authentication. The [README table](../README.md#beforeafter-validation-results) records the status codes from those runs. The comparison concerns the tested operations and their authentication boundary.
 
-## Checks repeated for this repository
+## Original autonomous verifier
 
-| Check | Result |
-| --- | --- |
-| Bash syntax | All five original Bash wrappers and both repository helpers passed `bash -n`. |
-| Bundle integrity | Both the original verifier and the repository helper matched all seven files in the supplied manifest. The archive digest also matched in PowerShell. |
-| Integrity helper behavior | Temporary fixtures passed the expected outcomes for a valid CRLF manifest, corrupt and missing files, duplicate and unexpected entries, path traversal and an incomplete manifest. |
-| WebHDFS helper behavior | Local fixtures exercised the 401/200 decision, rejection of unexpected anonymous success and authenticated 403, and argument validation. A loopback TLS fixture confirmed certificate-name enforcement and the metadata request path. |
-| Documentation assets | Relative links and fragments, XML and SVG structure, and SVG layout at desktop and mobile widths were checked. |
+[verify.sh](../lab/verify.sh) runs in the Podman container. It waits for a Kerberos-authenticated read to succeed and then checks file encryption metadata, including the expected key name and AES/CTR mode. It compares the SHA-256 of the decrypted readback to the original expected value.
 
-The helper tests ran on Windows with Git Bash. The loopback fixture served an HTTP response over TLS. A real SPNEGO exchange and fresh Hadoop deployment require the private image and an isolated Linux runtime. The manifest is unsigned and should come from a trusted copy of the bundle.
+The verifier sends two read-only NameNode metadata requests over HTTPS with the local trust file. Its expected status pair is 401 without authentication and 200 with SPNEGO. This authenticated 200 is a distinct assertion in the autonomous script. The script covers one file and identity. The original before/after presentation covers unauthorized read and modification.
 
-## Repeat the loopback WebHDFS check
+## Delivery integrity
 
-Use a running lab on the same host or inside its container, Bash, a curl build with SPNEGO support, a valid local Kerberos credential cache and the CA or certificate file your WebHDFS installation trusts. Supply the hostname that matches the certificate and HTTP service principal. The helper connects on IPv4 loopback and preserves that hostname for TLS and SPNEGO.
-
-```bash
-bash scripts/validation/check-webhdfs.sh \
-  lab.example 19871 /path/to/trusted-ca.crt /sample/fixture.csv
-```
-
-Replace the example inputs with values from the local lab. The helper sends a read-only metadata request twice. It expects 401 with authentication omitted and 200 after SPNEGO, and returns a nonzero exit status if either outcome differs. It prints status codes and discards response bodies. See [WebHDFS authentication in Hadoop 3.0.0](https://hadoop.apache.org/docs/r3.0.0/hadoop-project-dist/hadoop-hdfs/WebHDFS.html).
+The unmodified [manifest](../lab/SHA256SUMS) covers the container archive, the five Bash scripts and the French instructions. [verifier-archives.sh](../lab/verifier-archives.sh) checks all seven entries. The manifest measures file integrity and should be obtained with the trusted release bundle.

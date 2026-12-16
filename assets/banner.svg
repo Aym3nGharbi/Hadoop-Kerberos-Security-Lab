@@ -16,8 +16,8 @@
   <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
     <text x="63" y="128" fill="#f4f8ff" font-size="53" font-weight="700">Hadoop &amp; Kerberos</text>
     <text x="63" y="190" fill="#f4f8ff" font-size="53" font-weight="700">Security Lab</text>
-    <text x="66" y="245" fill="#bbd2e5" font-size="24" font-weight="500">Big Data Security Assessment</text>
-    <text x="66" y="276" fill="#bbd2e5" font-size="24" font-weight="500">Infrastructure Hardening &amp; Defensive Validation</text>
+    <text x="66" y="245" fill="#bbd2e5" font-size="24" font-weight="500">Security Assessment, Infrastructure Hardening</text>
+    <text x="66" y="276" fill="#bbd2e5" font-size="24" font-weight="500">&amp; Automated Secure Deployment</text>
   </g>
   <path d="M 981 48 L 1083 83 V 155 C 1083 206 1045 248 981 281 C 917 248 879 206 879 155 V 83 Z" fill="#101e33" stroke="#6ce4f2" stroke-width="3"/>
   <path d="M 981 112 V 161 M 927 211 V 166 H 1035 V 211" fill="none" stroke="#7c99b5" stroke-width="3"/>

@@ -49,14 +49,14 @@
       <text x="817" y="276">Hadoop KMS</text>
     </g>
     <g fill="#bdd4e8" font-size="17">
-      <text x="401" y="190">WebHDFS metadata</text>
+      <text x="401" y="190">WebHDFS and HDFS ACLs</text>
       <text x="401" y="301">HDFS blocks / WebHDFS</text>
       <text x="817" y="190">User and service tickets</text>
       <text x="817" y="301">Encryption zone keys</text>
       <text x="247" y="161">HTTPS</text>
       <text x="247" y="272">HTTPS</text>
       <text x="510" y="235">HDFS</text>
-      <text x="645" y="147">Authentication</text>
+      <text x="623" y="147">Kerberos authentication</text>
       <text x="624" y="309">HDFS key provider</text>
       <text x="400" y="442">Namespace and blocks</text>
       <text x="817" y="442">Kerberos, TLS and KMS</text>
